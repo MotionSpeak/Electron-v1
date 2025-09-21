@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>MotionSpeak v1 (Offline)</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: black;
+        color: #222;
+      }
+
+      header {
+        background: linear-gradient(135deg, #4e73df, #1cc88a);
+        color: white;
+        padding: 18px 28px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 600;
+      }
+
+      main {
+        max-width: 900px;
+        margin: 20px auto;
+        padding: 20px;
+      }
+
+      .video-container {
+        position: relative;
+        display: inline-block;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      }
+
+      video {
+        width: 640px;
+        height: 480px;
+        display: block;
+      }
+
+      canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+
+      .controls {
+        margin-top: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .controls input {
+        flex: 1;
+        min-width: 180px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 16px;
+      }
+
+      button {
+        padding: 10px 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      #collectBtn {
+        background: #4e73df;
+        color: white;
+      }
+      #trainBtn {
+        background: #1cc88a;
+        color: white;
+      }
+      #saveBtn {
+        background: #36b9cc;
+        color: white;
+      }
+      #loadBtn {
+        background: #f6c23e;
+        color: white;
+      }
+      #clearBtn {
+        background: #e74a3b;
+        color: white;
+      }
+      #toggleInfer {
+        background: #858796;
+        color: white;
+      }
+
+      #output {
+        margin-top: 25px;
+        font-size: 22px;
+        text-align: center;
+        color: white
+      }
+
+      #recognized {
+        font-weight: bold;
+        color: #4e73df;
+      }
+
+      #stats {
+        margin-top: 18px;
+        padding: 15px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        font-size: 16px;
+      }
+
+      #stats h3 {
+        margin-top: 0;
+        font-size: 18px;
+        color: #333;
+      }
+
+      #stats ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      #stats li {
+        margin: 6px 0;
+        padding: 6px 10px;
+        background: #f8f9fc;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>✋ MotionSpeak — Sign to Text</h1>
+    </header>
+
+    <main>
+      <div class="video-container">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="overlay" width="640" height="480"></canvas>
+      </div>
+
+      <div class="controls">
+        <input id="labelInput" placeholder="Label (e.g. A, B, Hello)" />
+        <button id="collectBtn">Collect Sample</button>
+        <button id="trainBtn">Train Classifier</button>
+        <button id="saveBtn">Save Data</button>
+        <button id="loadBtn">Load Data</button>
+        <button id="clearBtn">Clear Dataset</button>
+        <button id="toggleInfer">Start Inference</button>
+      </div>
+
+      <div id="output">
+        Recognized: <span id="recognized">—</span>
+      </div>
+
+      <div id="stats">
+        <h3>📊 Dataset Stats</h3>
+        <ul id="statsList">
+          <li>No samples yet</li>
+        </ul>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="renderer.js" ></script>
+  </body>
+</html>
